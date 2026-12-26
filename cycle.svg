@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 278" font-family="Arial,sans-serif"><rect width="900" height="278" rx="20" fill="#f2f6fc"/>
+<text x="35" y="42" font-size="22" fill="#12284c" text-anchor="start">2-SAT    /    One true value travels around the cycle</text>
+<rect x="60" y="72" width="58" height="46" rx="7" fill="#2556bc"/>
+<text x="89" y="102" font-size="22" fill="white" text-anchor="middle">x1</text>
+<text x="124" y="103" font-size="26" fill="#12284c" text-anchor="start">→</text>
+<rect x="163" y="72" width="58" height="46" rx="7" fill="#2556bc"/>
+<text x="192" y="102" font-size="22" fill="white" text-anchor="middle">x2</text>
+<text x="227" y="103" font-size="26" fill="#12284c" text-anchor="start">→</text>
+<rect x="266" y="72" width="58" height="46" rx="7" fill="#2556bc"/>
+<text x="295" y="102" font-size="22" fill="white" text-anchor="middle">x3</text>
+<text x="330" y="103" font-size="26" fill="#12284c" text-anchor="start">→</text>
+<rect x="369" y="72" width="58" height="46" rx="7" fill="#2556bc"/>
+<text x="398" y="102" font-size="22" fill="white" text-anchor="middle">x4</text>
+<text x="433" y="103" font-size="26" fill="#12284c" text-anchor="start">→</text>
+<rect x="472" y="72" width="58" height="46" rx="7" fill="#2556bc"/>
+<text x="501" y="102" font-size="22" fill="white" text-anchor="middle">x5</text>
+<text x="536" y="103" font-size="26" fill="#12284c" text-anchor="start">→</text>
+<rect x="575" y="72" width="58" height="46" rx="7" fill="#2556bc"/>
+<text x="604" y="102" font-size="22" fill="white" text-anchor="middle">x6</text>
+<text x="639" y="103" font-size="26" fill="#12284c" text-anchor="start">→</text>
+<rect x="678" y="72" width="58" height="46" rx="7" fill="#2556bc"/>
+<text x="707" y="102" font-size="22" fill="white" text-anchor="middle">x7</text>
+<text x="742" y="103" font-size="26" fill="#12284c" text-anchor="start">→</text>
+<rect x="781" y="72" width="58" height="46" rx="7" fill="#2556bc"/>
+<text x="810" y="102" font-size="22" fill="white" text-anchor="middle">x8</text>
+<path d="M810 119 V149 H89 V125" stroke="#2556bc" stroke-width="3" fill="none"/>
+<text x="89" y="136" font-size="24" fill="#2556bc" text-anchor="middle">↑</text>
+<rect x="35" y="190" width="405" height="58" rx="7" fill="#dde8fa"/>
+<text x="55" y="225" font-size="18" fill="#12284c" text-anchor="start">All false  →  ruled out by clause 9</text>
+<rect x="460" y="190" width="405" height="58" rx="7" fill="#dde8fa"/>
+<text x="480" y="225" font-size="18" fill="#12284c" text-anchor="start">All true  →  ruled out by clause 10</text></svg>

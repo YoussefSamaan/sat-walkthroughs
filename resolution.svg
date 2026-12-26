@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 278" font-family="Arial,sans-serif"><rect width="900" height="278" rx="20" fill="#f2f6fc"/>
+<text x="35" y="42" font-size="22" fill="#12284c" text-anchor="start">3-SAT    /    The same conditions force opposite answers</text>
+<rect x="40" y="81" width="139" height="54" rx="7" fill="#dce9ff"/>
+<text x="110" y="114" font-size="20" fill="#174195" text-anchor="middle">x6 true</text>
+<rect x="40" y="171" width="139" height="54" rx="7" fill="#dce9ff"/>
+<text x="110" y="204" font-size="20" fill="#174195" text-anchor="middle">x7 false</text>
+<path d="M179 108 L310 153 L179 198 M398 153 L545 104 M398 153 L545 202" stroke="#6e86aa" fill="none" stroke-width="3"/>
+<rect x="310" y="126" width="88" height="54" rx="7" fill="#2556bc"/>
+<text x="354" y="160" font-size="19" fill="white" text-anchor="middle">AND</text>
+<rect x="545" y="77" width="300" height="54" rx="7" fill="#147466"/>
+<text x="695" y="111" font-size="20" fill="white" text-anchor="middle">Clause 12   →   x8 true</text>
+<rect x="545" y="175" width="300" height="54" rx="7" fill="#9d3954"/>
+<text x="695" y="209" font-size="20" fill="white" text-anchor="middle">Clause 13   →   x8 false</text></svg>
