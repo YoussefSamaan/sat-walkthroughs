@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SAT · Clause walkthrough</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fc;color:#122449;font:16px/1.5 system-ui}main{max-width:1080px;margin:auto;padding:5vh 4vw}h1{font:600 clamp(34px,5vw,60px) Georgia;margin:12px 0 26px}small,label{font:600 12px monospace;letter-spacing:1px;color:#335bb5}section{display:grid;grid-template-columns:36% 1fr;gap:20px}article,form{padding:24px;background:white;border:1px solid #dde5f4;border-radius:18px;min-width:0}button,textarea{font:inherit;border:1px solid #d5deef;border-radius:10px;padding:10px 14px;color:inherit;background:white}button{cursor:pointer;font-weight:550;font-size:14px}button:hover{background:#edf3ff}button:disabled{opacity:.45;cursor:default}.blue{background:#214fbc!important;color:white}textarea{display:block;width:100%;height:200px;resize:vertical;margin:14px 0;font:17px/1.55 monospace}p{margin:12px 0}nav,#vars{display:flex;gap:8px;flex-wrap:wrap}#info{font:500 23px/1.3 Georgia;min-height:65px}#vars span{padding:5px 9px;background:#eef2ff;font:14px monospace;border-radius:6px}#rows{margin:16px 0;max-height:340px;overflow:auto}#rows div{padding:10px;border-bottom:1px solid #edf1f7;font:16px monospace}#rows em{float:right;font:13px system-ui}.good{color:#09715e}.bad{color:#b42846}.active{background:#e5edff;border-left:3px solid #2451af}#seek{width:100%;margin:14px 0}#err{color:#b42846} @media(max-width:740px){section{grid-template-columns:1fr}article,form{padding:16px}textarea{height:130px}}
+</style>
+<main><small>LOGIC &nbsp; / &nbsp; 2-SAT + 3-SAT</small><h1>Can every clause be true?</h1>
+<section><form><label for="input">YOUR CLAUSES</label><p>One clause per line. Use spaces for OR and a minus sign for NOT.</p>
+<nav><button type="button" id="two">2-SAT</button><button type="button" id="three">3-SAT</button><button type="button" id="impossible">Contradiction</button></nav>
+<textarea id="input" spellcheck="false" maxlength="1500"></textarea>
+<nav><button type="button" id="add">+ Add clause</button><button class="blue">Solve</button></nav><p id="err" role="alert"></p><p>Up to 10 variables and 32 clauses. Unit clauses like <code>-x3</code> are allowed.</p></form>
+<article id="trace"><small id="status"></small><p id="info" aria-live="polite"></p><div id="vars"></div>
+<input type="range" id="seek" min="0" aria-label="Walkthrough step">
+<nav><button id="prev">Back</button><button id="next" class="blue">Next step</button><button id="end">Show result</button></nav><div id="rows"></div></article></section></main>
+<script src="solver.js"></script>
+<script>
+const el=id=>document.getElementById(id), input=el('input'),seek=el('seek');
+let clauses,run;
+function show(i) {
+ const {text,values,focus}=run.steps[i];
+ seek.value=i;
+ el('prev').disabled=i===0;
+ el('next').disabled=el('end').disabled=i===run.steps.length-1;
+ el('status').textContent=(run.answer?'SATISFIABLE':'UNSATISFIABLE')+' · STEP '+(i+1)+' / '+run.steps.length;
+ el('info').textContent=text;
+ el('vars').replaceChildren(...run.ids.map(id=>{
+  const s=document.createElement('span');s.textContent='x'+id+' = '+(values[id]??'?');return s;
+ }));
+ const rows=el('rows');
+ rows.replaceChildren(...clauses.map((row,j)=>{
+  const yes=row.some(l=>row.includes(-l)||values[Math.abs(l)]===(l>0));
+  const no=!yes&&row.every(l=>Math.abs(l) in values);
+  const div=document.createElement('div'),state=document.createElement('em');
+  div.className=(j===focus?'active ':'')+(yes?'good':no?'bad':'');
+  state.textContent=yes?'True':no?'False':'Open';
+  div.append(state,'C'+(j+1)+'  '+row.map(l=>(l<0?'¬':'')+'x'+Math.abs(l)).join(' ∨ '));return div;
+ }));
+ if(focus>=0) rows.scrollTop=rows.children[focus].offsetTop-rows.firstChild.offsetTop-80;
+ else rows.scrollTop=0;
+}
+function start(){
+ el('err').textContent='';
+ try {clauses=parseFormula(input.value); run=solve(clauses);seek.max=run.steps.length-1;el('trace').hidden=false;show(0)}
+ catch(e){el('trace').hidden=true;el('err').textContent=e.message}
+}
+document.querySelector('form').onsubmit=e=>{e.preventDefault();start()};
+input.oninput=()=>{el('trace').hidden=true;el('err').textContent=''};
+el('add').onclick=()=>{input.value=input.value.trimEnd()+'\n';input.focus();input.setSelectionRange(input.value.length,input.value.length);input.scrollTop=input.scrollHeight};
+el('prev').onclick=()=>show(+seek.value-1);el('next').onclick=()=>show(+seek.value+1);
+el('end').onclick=()=>show(+seek.max);seek.oninput=()=>show(+seek.value);
+const pair='-x1 x2\n-x1 -x2\nx1 x3';
+for(const [id,value] of Object.entries({two:pair,three:'x1 x2 x3\n-x1\n-x2\n-x3 x4 x5\n-x4',impossible:pair+'\n-x3'})){
+ el(id).onclick=()=>{input.value=value;start()};
+}
+el('two').click();
+</script></html>

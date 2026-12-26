@@ -4,6 +4,20 @@ Can a single clause turn a puzzle with two solutions into one with a unique answ
 
 [Explore the interactive examples](https://youssefsamaan.netlify.app/projects#two-sat-solver) · [Inspect the formulas and solver](walkthrough.ts)
 
+## Try your own clauses
+
+Open [web/index.html](web/index.html) in a browser after cloning. Everything runs locally. Enter one clause per line. For example, try
+
+```
+-x1 x2
+-x1 -x2
+x1 x3
+```
+
+Click **Solve** and then **Next step**. Trying x1 = true forces conflicting values for x2. Backtracking to x1 = false forces x3 = true. Add a fourth line, `-x3`, and solve again to see why both choices fail.
+
+The interactive solver uses DPLL with unit propagation and backtracking. It finds one satisfying assignment or rules out every branch. The walkthrough accepts up to 32 clauses over 10 distinct variables, with one to three literals per clause. Run `node check.cjs` to compare 1,500 small cases against exhaustive search.
+
 ## 2-SAT · Follow the arrows
 
 ![Eight variables in an implication cycle, with the two candidate assignments and the clauses that eliminate them](cycle.svg)
