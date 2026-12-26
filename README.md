@@ -1,6 +1,8 @@
-# SAT walkthroughs
+# SAT visualizer
 
 Enter a CNF formula and follow it through **Graph**, **Truth table** and **Folding**. The solver derives the next step from your clauses. You can choose a literal, undo a step or let the walkthrough run.
+
+This is a teaching visualizer for exploring small formulas. Large CNF inputs can take a long time or make the browser unresponsive as the number of clauses, graph edges and possible assignments grows.
 
 **Start here** — Clone the repository and open [web/index.html](web/index.html) in your browser. Everything runs locally. No dependencies or build step.
 
@@ -45,7 +47,7 @@ The table has 2ⁿ rows for n distinct variables, displayed in pages of up to 25
 
 The editor also accepts `(x1 ∨ ¬x2) ∧ (x2 ∨ x3)`, signed integers, or DIMACS with a `p cnf` header and zero-terminated clauses. Use positive, safe integer IDs. Only variables occurring in clauses are displayed. Use `0` on its own line for an empty clause.
 
-Run `node tests/check.cjs` to compare automatic and manual decision paths against exhaustive evaluation on 1,500 deterministic formulas.
+Run `node tests/check.cjs` to compare automatic and manual decision paths against exhaustive evaluation on 1,500 deterministic formulas. The checks also cover all 255 nonempty subsets of the eight sign patterns on three variables and the three eight-variable 3-SAT examples from the portfolio (4, 1 and 0 solutions).
 
 | Directory | Contents |
 |---|---|

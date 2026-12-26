@@ -3,14 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>SAT · Interactive solver</title>
+    <title>SAT visualizer</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header>
       <div class="mark">∨</div>
       <div>
-        <small>BOOLEAN LOGIC</small>
+        <small>LOGIC VISUALIZER</small>
         <h1>SAT solver</h1>
       </div>
       <button id="edit">Edit formula</button>
@@ -44,9 +44,13 @@
       <form id="form">
         <h2>Edit formula</h2>
         <p>
-          One clause per line, or paste a CNF expression or DIMACS file. Use a
-          minus sign for negation, for example <code>-x2</code>. Each line needs
-          at least one true literal.
+          This visualizer works best with small examples. Large CNF formulas can
+          take a long time to process.
+        </p>
+        <p>
+          Enter one clause per line, or paste a CNF expression or DIMACS file.
+          Use a minus sign for negation, for example <code>-x2</code>. Each line
+          needs at least one true literal.
         </p>
         <textarea id="source" spellcheck="false" aria-label="CNF formula">
 x1 x2 x3

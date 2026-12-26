@@ -78,3 +78,63 @@ for (let i = 0; i < 1500; i++) {
 console.log(
   "1,500 formulas checked against all assignments, automatic and manual choices",
 );
+
+// Every subset of the eight distinct sign patterns on three variables.
+// Each included clause rules out exactly one of the eight assignments.
+function checkTriples(rows, variables, expected) {
+  const f = parse(rows.map((row) => row.join(" ")).join("\n"));
+  assert.equal(f.vars.length, variables);
+  let count = 0;
+  for (let i = 0; i < 2 ** variables; i++) {
+    const ok = rows.every((row) =>
+      row.some((x) => Boolean(i & (1 << (variables - Math.abs(x)))) === x > 0),
+    );
+    assert.equal(firstFailure(f, BigInt(i)) === -1, ok);
+    if (ok) count++;
+  }
+  if (expected !== undefined) assert.equal(count, expected);
+  for (const manual of [false, true]) {
+    const model = solve(f, manual);
+    assert.equal(Boolean(model), count > 0);
+    if (model) assert(rows.every((row) => row.some((x) => model.includes(x))));
+  }
+  return count;
+}
+const patterns = Array.from({ length: 8 }, (_, i) =>
+  [1, 2, 3].map((x) => (i & (1 << (x - 1)) ? -x : x)),
+);
+for (let mask = 1; mask < 256; mask++) {
+  const rows = patterns.filter((_, i) => mask & (1 << i));
+  checkTriples(rows, 3, 8 - rows.length);
+}
+const core = patterns.slice(0, 7);
+const single = [
+  ...core,
+  [-1, -2, -4],
+  [-3, 4, 5],
+  [4, -5, 6],
+  [-5, -6, -7],
+  [-6, 7, 8],
+];
+const multiple = [
+  ...core,
+  [-3, -4, 5],
+  [-5, 6, 7],
+  [-7, 8, -5],
+  [-2, -7, 3],
+  [-6, -5, 1],
+  [1, 4, 3],
+  [1, 5, 3],
+  [1, -8, 3],
+  [1, 7, 3],
+  [-1, -5, 6],
+  [-1, -6, 4],
+  [-1, -7, 8],
+  [-1, -8, 7],
+];
+console.log(
+  "255 three-variable cases passed. Portfolio 3-SAT solution counts",
+  checkTriples(multiple, 8, 4),
+  checkTriples(single, 8, 1),
+  checkTriples([...single, [-6, 7, -8]], 8, 0),
+);
